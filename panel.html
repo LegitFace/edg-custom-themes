@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>EDG Custom Themes</title>
+<link rel="stylesheet" href="panel.css">
+<header>
+  <h1>EDG Custom Themes</h1>
+  <button type="button" id="undo" disabled>Undo</button>
+  <label class="switch"><input type="checkbox" id="on"> On</label>
+</header>
+<main>
+  <section aria-labelledby="tp"><h2 id="tp">Presets</h2><div id="presets" class="tiles"></div></section>
+  <section aria-labelledby="tm" id="mineBox" hidden><h2 id="tm">My themes</h2><div id="mine" class="tiles"></div></section>
+  <form id="save"><input name="name" maxlength="24" placeholder="Name this setup" aria-label="Name for your theme" required autocomplete="off"><button>Save</button></form>
+  <nav id="tabs" role="tablist" aria-label="Settings"></nav>
+  <div id="groups"></div>
+  <section aria-labelledby="ts" class="share">
+    <h2 id="ts">Share</h2>
+    <button type="button" id="copy">Copy theme code</button>
+    <form id="paste"><input name="code" placeholder="Paste a code" aria-label="Theme code" required autocomplete="off" spellcheck="false"><button>Use code</button></form>
+  </section>
+</main>
+<p id="say" role="status"></p>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="settings.js"></script>
+<script src="panel.js"></script>
+</html>

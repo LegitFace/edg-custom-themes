@@ -1,0 +1,6 @@
+/* All fonts are under the SIL Open Font License 1.1, see fonts/LICENSE.txt */
+@font-face { font-family: "EDG Geist"; font-weight: 400 700; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/Geist.woff2") format("woff2"); }
+@font-face { font-family: "EDG Inter"; font-weight: 400 700; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/Inter.woff2") format("woff2"); }
+@font-face { font-family: "EDG Plex"; font-weight: 400 700; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexSans.woff2") format("woff2"); }
+@font-face { font-family: "EDG Source"; font-weight: 400 700; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/SourceSans3.woff2") format("woff2"); }
+@font-face { font-family: "EDG Atkinson"; font-weight: 400 700; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/AtkinsonNext.woff2") format("woff2"); }

@@ -1,0 +1,3 @@
+The fonts in this folder are used under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org): Atkinson Hyperlegible Next, Geist, IBM Plex Sans, Inter and Source Sans 3.
+They come from Google Fonts, as Latin-only files, where each font's own copyright notice is listed.

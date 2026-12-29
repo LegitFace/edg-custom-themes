@@ -1,0 +1,40 @@
+/* Colour tokens. Light and dark share every rule below; only the values change. */
+html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
+  &[data-edg-mode="dark"] { --bg: #0f0f11; --surface: #18181b; --raised: #202024; --line: #2c2c32; --line-strong: #43434c; --text: #ececef; --muted: #a1a1aa; --shadow: 0 1px 2px #0006, 0 8px 24px -12px #000a; color-scheme: dark;
+    &[data-edg-palette="slate"] { --bg: #0d1218; --surface: #151c25; --raised: #1d2631; --line: #283442; --line-strong: #40505f; --text: #e6ebf1; --muted: #98a5b5; }
+    &[data-edg-palette="stone"] { --bg: #131110; --surface: #1c1a18; --raised: #252220; --line: #34302c; --line-strong: #4d4741; --text: #eeeae5; --muted: #aba298; }
+    &[data-edg-palette="pure"] { --bg: #000; --surface: #0c0c0d; --raised: #18181a; --line: #333338; --line-strong: #5c5c64; --text: #fff; --muted: #b9b9c1; }
+    --ok: #4cc38a; --danger: #ff7b72; --gold: #e8b64a; --lift: #fff; --min: .7; --max: 1; --on-accent: #000; }
+  &[data-edg-mode="light"] { --bg: #f5f5f6; --surface: #fff; --raised: #fff; --line: #e2e2e6; --line-strong: #c3c3ca; --text: #18181b; --muted: #5f5f69; --shadow: 0 1px 2px #1018280f, 0 6px 16px -8px #10182824; color-scheme: light;
+    &[data-edg-palette="slate"] { --bg: #f2f5f8; --line: #dbe2ea; --line-strong: #b7c3d0; --text: #14202d; --muted: #526274; }
+    &[data-edg-palette="stone"] { --bg: #f5f3f1; --line: #e4dfda; --line-strong: #c9c1b8; --text: #221e1a; --muted: #695f56; }
+    &[data-edg-palette="pure"] { --bg: #fff; --line: #c9c9ce; --line-strong: #77777f; --text: #000; --muted: #45454d; }
+    --ok: #18794e; --danger: #c4281c; --gold: #8a5a00; --lift: #000; --min: 0; --max: .48; --on-accent: #fff; }
+
+  /* Cards keep the page's text colours even on dark screens such as a rare pull */
+  --card-text: var(--text); --card-muted: var(--muted); --card-line: var(--line);
+  --panel: var(--surface); --panel-solid: var(--surface); --field: var(--bg); --brand: var(--edg-accent); --magenta: #ec4899; --rule: var(--line);
+  /* --edg-accent is exactly the chosen accent, for buttons. --accent is the same hue nudged until it can be read as text,
+     because the site uses --accent for links. */
+  --accent: oklch(from var(--edg-accent) clamp(var(--min), l, var(--max)) c h);
+  --soft: color-mix(in srgb, var(--text) 7%, transparent); --softer: color-mix(in srgb, var(--text) 3%, transparent); --tint: color-mix(in srgb, var(--edg-accent) 14%, transparent);
+
+  --c1: #9a9aa5; --c2: #2fae66; --c3: #3f86f5; --c4: #a35cf0; --c5: #e2a21a; --c6: #ee4766; --c7: #e8558f; --c8: #23b5a4;
+  &[data-edg-rarity="soft"] { --c1: #9a9aa2; --c2: #78a98a; --c3: #7d9cc7; --c4: #a48cc4; --c5: #c4a566; --c6: #c98088; --c7: #c786a4; --c8: #78aea7; }
+  /* Built on the Okabe-Ito set, which stays distinct with the common kinds of colour blindness */
+  &[data-edg-rarity="safe"] { --c1: #8f8f8f; --c2: #009e73; --c3: #0072b2; --c4: #cc79a7; --c5: #e69f00; --c6: #d55e00; --c7: #f0e442; --c8: #56b4e9; }
+  --t-common: oklch(from var(--c1) clamp(var(--min), l, var(--max)) c h); --t-uncommon: oklch(from var(--c2) clamp(var(--min), l, var(--max)) c h); --t-rare: oklch(from var(--c3) clamp(var(--min), l, var(--max)) c h); --t-epic: oklch(from var(--c4) clamp(var(--min), l, var(--max)) c h);
+  --t-legendary: oklch(from var(--c5) clamp(var(--min), l, var(--max)) c h); --t-mythic: oklch(from var(--c6) clamp(var(--min), l, var(--max)) c h); --t-apex: oklch(from var(--c7) clamp(var(--min), l, var(--max)) c h); --t-limited: oklch(from var(--c8) clamp(var(--min), l, var(--max)) c h);
+
+  .backdrop { background: var(--bg); }
+  &[data-edg-backdrop="own"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), var(--picture) center / cover no-repeat; }
+  &[data-edg-backdrop="game"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), url(/winter-bg.webp) center / cover no-repeat, var(--bg); }
+
+  /* Over a picture, content sits on a nearly solid sheet so it can be read whatever the picture is */
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { .ground::before { display: block; inset: 0; z-index: -2; border-radius: 0; background: color-mix(in srgb, var(--bg) 89%, transparent); }
+    footer.site { width: auto; align-self: stretch; margin-top: 0; background: color-mix(in srgb, var(--bg) 89%, transparent); } #main:has(> .ground) { padding-bottom: 0; } .ground { min-height: calc(100dvh - var(--header-h) - 110px); } }
+
+  --display: var(--body);
+  &[data-edg-font="geist"] { --body: "EDG Geist", system-ui, sans-serif; } &[data-edg-font="inter"] { --body: "EDG Inter", system-ui, sans-serif; } &[data-edg-font="plex"] { --body: "EDG Plex", system-ui, sans-serif; }
+  &[data-edg-font="source"] { --body: "EDG Source", system-ui, sans-serif; } &[data-edg-font="atkinson"] { --body: "EDG Atkinson", system-ui, sans-serif; } &[data-edg-font="system"] { --body: system-ui, sans-serif; } &[data-edg-font="game"] { --body: "Exo 2", system-ui, sans-serif; }
+}
