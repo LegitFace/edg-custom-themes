@@ -7,7 +7,7 @@ Start from a preset, change any setting, or click any part of the page to edit i
 
 ## Install
 
-1. [Download the latest version](https://github.com/LegitFace/edg-custom-themes/archive/refs/heads/main.zip) and unzip it somewhere you'll keep it. The extension stops working if the folder is deleted.
+1. [Download the latest version](https://github.com/LegitFace/edg-custom-themes/releases/latest/download/edg-custom-themes.zip) and unzip it somewhere you'll keep it. The extension stops working if the folder is deleted.
 2. Open `chrome://extensions` and switch on **Developer mode**.
 3. Click **Load unpacked** and pick the unzipped folder, the one with `manifest.json` in it.
 4. Open demongacha.com and click the extension's icon. Settings open beside the page and apply as you change them.

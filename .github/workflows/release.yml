@@ -1,0 +1,22 @@
+# Pushing a tag like v0.3.1 publishes a release with a ready-to-install zip. The tag's message becomes the release notes.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node settings.test.js
+          test "v$(jq -r .version manifest.json)" = "$GITHUB_REF_NAME" || { echo "The tag and the version in manifest.json differ"; exit 1; }
+          git fetch -f origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          git archive --format=zip --prefix=edg-custom-themes/ -o edg-custom-themes.zip HEAD ':!docs' ':!.github' ':!settings.test.js'
+          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" edg-custom-themes.zip --title "EDG Custom Themes ${GITHUB_REF_NAME#v}" --notes-file notes.md
