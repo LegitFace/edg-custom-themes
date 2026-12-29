@@ -6,23 +6,24 @@
 <link rel="stylesheet" href="panel.css">
 <header>
   <h1>EDG Custom Themes</h1>
-  <button type="button" id="undo" disabled>Undo</button>
-  <label class="switch"><input type="checkbox" id="on"> On</label>
+  <button type="button" id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button type="button" id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H9a5 5 0 0 0 0 10h3"/></svg></button>
+  <label class="switch" title="Switch back and forth with Alt+Shift+E"><input type="checkbox" id="on"> On</label>
 </header>
 <main>
-  <section aria-labelledby="tp"><h2 id="tp">Presets</h2><div id="presets" class="tiles"></div></section>
-  <section aria-labelledby="tm" id="mineBox" hidden><h2 id="tm">My themes</h2><div id="mine" class="tiles"></div></section>
-  <form id="save"><input name="name" maxlength="24" placeholder="Name this setup" aria-label="Name for your theme" required autocomplete="off"><button>Save</button></form>
-  <nav id="tabs" role="tablist" aria-label="Settings"></nav>
-  <div id="groups"></div>
-  <section aria-labelledby="ts" class="share">
-    <h2 id="ts">Share</h2>
-    <button type="button" id="copy">Copy theme code</button>
-    <form id="paste"><input name="code" placeholder="Paste a code" aria-label="Theme code" required autocomplete="off" spellcheck="false"><button>Use code</button></form>
-  </section>
+  <div id="editor" hidden></div>
+  <div id="home">
+    <button type="button" id="pick" class="big"><svg viewBox="0 0 24 24"><path d="M5 3l6 17 2.500-6.500L20 11z"/></svg>Pick something on the page to change</button>
+    <section aria-labelledby="tp"><h2 id="tp">Start from a preset</h2><div id="presets" class="tiles"></div></section>
+    <section aria-labelledby="tm" id="mineBox" hidden><h2 id="tm">My themes</h2><div id="mine" class="tiles"></div></section>
+    <input type="search" id="search" placeholder="Search all settings" aria-label="Search all settings" autocomplete="off">
+    <p id="warn" class="warn" role="status" hidden></p>
+    <div id="groups"></div>
+  </div>
 </main>
 <p id="say" role="status"></p>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="backup" accept="application/json,.json" hidden>
 <script src="settings.js"></script>
 <script src="panel.js"></script>
 </html>

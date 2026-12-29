@@ -27,14 +27,13 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   --t-legendary: oklch(from var(--c5) clamp(var(--min), l, var(--max)) c h); --t-mythic: oklch(from var(--c6) clamp(var(--min), l, var(--max)) c h); --t-apex: oklch(from var(--c7) clamp(var(--min), l, var(--max)) c h); --t-limited: oklch(from var(--c8) clamp(var(--min), l, var(--max)) c h);
 
   .backdrop { background: var(--bg); }
-  &[data-edg-backdrop="own"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), var(--picture) center / cover no-repeat; }
+  &[data-edg-backdrop="gradient"] .backdrop { background: linear-gradient(var(--edg-angle), var(--edg-grad1), var(--edg-grad2)); }
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) .backdrop { inset: -60px; filter: blur(var(--edg-pic-blur)); }
+  &[data-edg-backdrop="own"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), var(--picture) center / cover no-repeat, var(--bg); }
+  &[data-edg-backdrop="own"][data-edg-fit="contain"] .backdrop { background-size: auto, contain, auto; } &[data-edg-backdrop="own"][data-edg-fit="tile"] .backdrop { background-size: auto; background-repeat: repeat; }
   &[data-edg-backdrop="game"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), url(/winter-bg.webp) center / cover no-repeat, var(--bg); }
 
   /* Over a picture, content sits on a nearly solid sheet so it can be read whatever the picture is */
-  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { .ground::before { display: block; inset: 0; z-index: -2; border-radius: 0; background: color-mix(in srgb, var(--bg) 89%, transparent); }
-    footer.site { width: auto; align-self: stretch; margin-top: 0; background: color-mix(in srgb, var(--bg) 89%, transparent); } #main:has(> .ground) { padding-bottom: 0; } .ground { min-height: calc(100dvh - var(--header-h) - 110px); } }
-
-  --display: var(--body);
-  &[data-edg-font="geist"] { --body: "EDG Geist", system-ui, sans-serif; } &[data-edg-font="inter"] { --body: "EDG Inter", system-ui, sans-serif; } &[data-edg-font="plex"] { --body: "EDG Plex", system-ui, sans-serif; }
-  &[data-edg-font="source"] { --body: "EDG Source", system-ui, sans-serif; } &[data-edg-font="atkinson"] { --body: "EDG Atkinson", system-ui, sans-serif; } &[data-edg-font="system"] { --body: system-ui, sans-serif; } &[data-edg-font="game"] { --body: "Exo 2", system-ui, sans-serif; }
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { .ground::before { display: block; inset: 0; z-index: -2; border-radius: 0; background: color-mix(in srgb, var(--bg) var(--edg-sheet), transparent); }
+    footer.site { width: auto; align-self: stretch; margin-top: 0; background: color-mix(in srgb, var(--bg) var(--edg-sheet), transparent); } #main:has(> .ground) { padding-bottom: 0; } .ground { min-height: calc(100dvh - var(--header-h) - 110px); } }
 }

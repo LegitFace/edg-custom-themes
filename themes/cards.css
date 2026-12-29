@@ -2,7 +2,7 @@
    inherit from the page theme. Duel cards always get this. */
 html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   .dcard, &[data-edg-face="game"] .card {
-    --body: "Exo 2", system-ui, sans-serif; --display: var(--body); font-family: var(--body); font-size: 15px; line-height: 1.55;
+    --body: "Exo 2", system-ui, sans-serif; --display: var(--body); font-family: var(--body); font-size: 15px; line-height: 1.55; font-weight: 400; letter-spacing: normal;
     --text: #eceefa; --muted: #a2a8c3; --gold: #fbbf24; --accent: #fbbf24; --on-accent: #1a0c04; --t-apex: #fde68a;
     --t-common: var(--c1); --t-uncommon: var(--c2); --t-rare: var(--c3); --t-epic: var(--c4); --t-legendary: var(--c5); --t-mythic: var(--c6); --t-limited: var(--c8);
   }
@@ -42,7 +42,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x)[data-edg-face="cover"] 
   .card-foot { position: fixed; } .card-inner { container-type: normal; } .card-foot { position: absolute; bottom: auto; top: calc(100% + 4px); display: none; } .fav-star { bottom: 8px; right: 8px; background: none; border: 0; color: #ffffffa8; } .fav-star[aria-pressed=true] { color: #fbbf24; }
 }
 /* Holo and copy counts, for every style */
-html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { &[data-edg-foil="off"] .card :is(.foil, .glare, .sparkle) { display: none; } &[data-edg-foil="subtle"] { .card.holo .foil { opacity: .16; } .card.holo:hover .foil { opacity: .34; } .card .sparkle { display: none; } } &[data-edg-copies="off"] .copies-chip { display: none; } }
+html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { &[data-edg-tilt="off"] .card { transform: none; } &[data-edg-foil="off"] .card :is(.foil, .glare, .sparkle) { display: none; } &[data-edg-foil="subtle"] { .card.holo .foil { opacity: .16; } .card.holo:hover .foil { opacity: .34; } .card .sparkle { display: none; } } &[data-edg-copies="off"] .copies-chip { display: none; } }
 
 /* List view: every card becomes a row. Applies to collections, never to pack opening. */
 html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x)[data-edg-view="list"] .card-grid:not(.summary-grid, .small-cards) {
