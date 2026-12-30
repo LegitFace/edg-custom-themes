@@ -30,14 +30,17 @@ function listCss(s) {
 
 function apply({ settings, picture, off, edits, css }) {
   for (const k of Object.keys(root.dataset)) if (k.startsWith('edg')) delete root.dataset[k];
-  if (off) { for (const e of [style, photo, own]) e.remove(); return; }
+  if (off) { for (const e of [style, photo, own]) e.remove(); if (document.body) { Glass(null); Scroll(null); } return; }
   const s = EDG.clean(settings);
   if (s.mode === 'auto') s.mode = lightDevice.matches ? 'light' : 'dark';
+  // A white accent would vanish on a white page, and a black one on a black page
+  const rgb = s.accent.match(/[\da-f]{2}/gi).map((x) => parseInt(x, 16));
+  if (s.mode === 'light' && Math.min(...rgb) > 215) s.accent = '#1c1c1e'; else if (s.mode === 'dark' && Math.max(...rgb) < 40) s.accent = '#f2f2f7';
   const mine = typeof picture === 'string' && /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(picture);
   if (s.backdrop === 'own' && !mine) s.backdrop = 'plain';
   root.dataset.edg = '';
   mark('page', page());
-  let vars = `--edg-accent:${s.accent};--edg-ink:${inkOn(s.accent)};--body:${EDG.face(s.font, s.fontName)};--display:${s.headFont === 'same' ? 'var(--body)' : EDG.face(s.headFont, s.headName)};`;
+  let vars = `--edg-tint-user:${s.tint}%;--edg-accent:${s.accent};--edg-ink:${inkOn(s.accent)};--body:${EDG.face(s.font, s.fontName)};--display:${s.headFont === 'same' ? 'var(--body)' : EDG.face(s.headFont, s.headName)};`;
   for (const [k, option] of Object.entries(EDG.options)) {
     const kind = option[1];
     if (kind === true) mark(k, s[k] ? 'on' : 'off');
@@ -46,6 +49,8 @@ function apply({ settings, picture, off, edits, css }) {
   }
   put(style, `${ALL}{${vars}}${listCss(s)}${EDG.cleanEdits(edits).map((e) => EDG.editCss(e, ALL)).join('')}`);
   put(photo, s.backdrop === 'own' ? `${ALL}{--picture:url(${picture})}` : '');
+  const glass = () => Glass(s.glass === 'off' ? null : { all: s.glass === 'all', hero: s.hero + s.home, picture: s.backdrop === 'own' || s.backdrop === 'game', motion: s.motion, bend: s.bend / 100, edge: s.edge, frost: s.frost, fringe: s.fringe / 100, shine: s.shine / 100, corner: s.corners });
+  if (document.body) { glass(); Scroll(s.wheel ? { pull: 26 - s.glide * 2, distance: s.wheelStep / 100 } : null); } else addEventListener('DOMContentLoaded', () => apply(latest), { once: true });
   // Nested, so a plain ".btn { }" is strong enough to win
   put(own, typeof css === 'string' && css.trim() ? `${ALL}{${css}\n}` : '');
 }
@@ -55,6 +60,21 @@ saved().then((s) => apply((latest = s)));
 chrome.storage.onChanged.addListener(async () => apply((latest = await saved())));
 lightDevice.addEventListener('change', () => apply(latest));
 addEventListener('hashchange', () => { if ('edg' in root.dataset) mark('page', page()); });
+
+// The game keeps the old page up, marked "leaving", until the next one is ready, then swaps them in one frame. Ease the new one in.
+// A page that only refreshes its data is swapped too, but without that mark, so it stays still.
+const pages = new MutationObserver((changes) => {
+  if (root.dataset.edgTurn !== 'on' || root.dataset.edgMotion !== 'on' || calm()) return;
+  const old = changes.flatMap((c) => [...c.addedNodes]).some((n) => n.className === 'building') && document.querySelector('main.leaving');
+  if (old) Glass.fade(old, [1, 0.35], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+  if (!changes.some((c) => [...c.removedNodes].some((n) => n.className === 'leaving'))) return;
+  const page = document.getElementById('main');
+  if (!page) return;
+  Glass.fade(page, [0.3, 1], { duration: 280, easing: 'ease-out' });
+  page.animate({ transform: ['translateY(12px)', 'none'] }, { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+});
+const watchPages = () => { const app = document.getElementById('app'); if (app) pages.observe(app, { childList: true }); };
+if (document.body) watchPages(); else addEventListener('DOMContentLoaded', watchPages, { once: true });
 
 // ---- Pick on page: point at something, click it, and the panel gets a way to describe it. The game never sees the click.
 const NAMES = { '.hero': 'Packs area', '.hero-count': 'Pack count', '.hero-pack': 'Packs', '.more-packs': 'Timer and codes', '.ring': 'Next pack timer', '.redeem-form': 'Code box', '#homePulls': 'Community pulls', '.tier-bar': 'Rarity bar', '.tier-counts': 'Rarity counts',

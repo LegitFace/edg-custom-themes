@@ -1,0 +1,70 @@
+/* Liquid glass. glass.js measures each element and puts the matching lens in --glass; until then a plain blur stands in.
+   A shadow on the glass layer itself would shift the lens in Chromium, so shadows sit on the element around it.
+   Elements that hold menus or fixed parts carry the glass on ::before, because a backdrop filter would trap those inside.
+   will-change: without it Chromium sometimes paints the layer as a flat square, with no rim or round corners. */
+html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x):is([data-edg-glass="bars"], [data-edg-glass="all"]) {
+  --pane: color-mix(in srgb, var(--surface) var(--edg-tint), transparent); --drop: 0 0 0 .5px #0006, 0 12px 40px -6px #0009, 0 2px 8px #0003; --sheen: linear-gradient(#ffffff14, #ffffff05 45%, #ffffff00);
+  &[data-edg-mode="light"] { --edg-tint: min(95%, var(--edg-tint-user) + 30%); --drop: 0 0 0 .5px #1018281f, 0 12px 36px -10px #1018284d, 0 1px 4px #10182814; --sheen: linear-gradient(#ffffff40, #ffffff10); }
+  @media (prefers-reduced-transparency: reduce) { --pane: color-mix(in srgb, var(--surface) 92%, transparent); }
+
+  header.top, nav.main { background: none; border: 0; backdrop-filter: none; } header.top, &[data-edg-nav="bottom"] nav.main { box-shadow: var(--drop); }
+  header.top::before, &[data-edg-nav="bottom"] nav.main::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--rim, none), var(--sheen), var(--edg-menu-bg, var(--pane)); backdrop-filter: var(--glass, blur(10px)); will-change: transform; pointer-events: none; }
+  :is(.dropdown, .dm-panel, .modal, .toast) { background: var(--rim, none), var(--sheen), var(--pane); border: 0; backdrop-filter: var(--glass, blur(10px)); will-change: transform; box-shadow: none; }
+  :is(.dropdown, .modal, .dm-panel) { --edg-tint: max(var(--edg-tint-user), 66%); --pane: color-mix(in srgb, var(--surface) var(--edg-tint), transparent); } .modal { --edg-tint: max(var(--edg-tint-user), 82%); --pane: color-mix(in srgb, var(--surface) var(--edg-tint), transparent); } .modal .close { background: none; }
+  /* The bottom menu always has cards sliding under it, so its labels need more behind them */
+  &[data-edg-nav="bottom"] nav.main { --edg-tint: min(95%, var(--edg-tint-user) + 12%); --pane: color-mix(in srgb, var(--surface) var(--edg-tint), transparent); } &[data-edg-nav="bottom"][data-edg-mode="light"] nav.main { --edg-tint: min(95%, var(--edg-tint-user) + 42%); }
+  .modal-bg { background: #0006; }
+  /* Over a picture the fades only blur, and light text gets a soft shadow so it holds up on bright spots */
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { --fade: 22%; --sheet-sheen: var(--sheen); }
+  &[data-edg-mode="light"]:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) :is(#main, #header) { text-shadow: 0 0 6px #fffb, 0 0 14px #fff8; }
+  &[data-edg-mode="dark"]:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) :is(#main, #header) { text-shadow: 0 1px 2px #0009, 0 0 10px #0006; } :is(.card, .dcard, .pack, .btn.primary) { text-shadow: none; }
+  /* One material: buttons and fields are clear tints of the text colour, never solid blocks sitting on the glass */
+  --line: color-mix(in srgb, var(--text) 9%, transparent); option { background: var(--surface); }
+  .btn:not(.primary) { --raised: color-mix(in srgb, var(--text) 10%, transparent); border-color: transparent; } &[data-edg-mode="light"] .btn:not(.primary) { --raised: color-mix(in srgb, var(--text) 6%, transparent); } &[data-edg-mode="dark"] .btn.primary { border-color: transparent; }
+  :is(input, select, textarea, .redeem-form, .filter-search) { --field: color-mix(in srgb, var(--text) 7%, transparent); border-color: transparent; } .redeem-form { border-radius: var(--btn-corner); }
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { .btn:not(.primary, .quiet) { --raised: color-mix(in srgb, var(--surface) 52%, transparent); } :is(input, select, textarea, .redeem-form, .filter-search) { --field: color-mix(in srgb, var(--surface) 52%, transparent); } }
+  .dm-btn { background: var(--rim, none), color-mix(in srgb, var(--edg-accent) 45%, transparent); backdrop-filter: var(--glass, blur(10px)); will-change: transform; box-shadow: none; color: var(--text); }
+  nav.main a:not([aria-current=page]) { color: var(--edg-menu-ink, var(--text)); }
+  nav.main a { transition: color .25s; } nav.main a:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  nav.main a[aria-current=page] { color: var(--edg-menu-ink, var(--accent)); font-weight: 600; background: color-mix(in srgb, var(--text) 13%, transparent); }
+  /* The selected tab: one drop of glass over the labels, moved by glass.js, so they bend as it passes */
+  nav.main[data-edg-drop] a[aria-current=page] { background: none; }
+  nav.main[data-edg-drop]::after { content: ""; position: absolute; z-index: 1; left: var(--pill-x); top: var(--pill-y); width: var(--pill-w); height: var(--pill-h); border-radius: var(--pill-r); background: var(--pill-rim), color-mix(in srgb, var(--text) 11%, transparent); pointer-events: none; }
+  nav.main[data-edg-drop=moving]::after { backdrop-filter: var(--pill-glass); }
+  &:not([data-edg-nav="bottom"]) nav.main { @media (min-width: 1000px) { position: relative; inset: auto; } } nav.main a { border-radius: calc(var(--corner) * 1.4); }
+  &[data-edg-nav="top"] nav.main { @media (min-width: 1000px) { padding-block: 4px; overflow-y: hidden; } } &[data-edg-nav="side"] nav.main { @media (min-width: 1000px) { overflow-x: hidden; } }
+  :is(.kofi, .pack-chip) { border-color: transparent; background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+  /* Floating menu: the bar lifts off the edge, so the page can slide around and under it */
+  &[data-edg-float="on"] {
+    /* The same fade at the bottom, so the menu has something calm to sit on */
+    @media (min-width: 1000px) { &[data-edg-nav="bottom"] header.top::after { content: ""; position: fixed; inset: auto 0 0; height: 120px; z-index: 29; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) var(--fade, 78%), transparent)); pointer-events: none; } }
+    /* No bar across the top: the page fades out under it, and only the controls are glass */
+    @media (min-width: 761px) { &:is([data-edg-nav="top"], [data-edg-nav="bottom"]) {
+      --cap-r: min(calc(var(--edg-bar-h) / 2), calc(var(--corner) * 2.4));
+      header.top { margin: 12px max(14px, (100% - var(--sheet-wide)) / 2 + 14px) 0; top: 12px; padding-inline: 8px 0; box-shadow: none; }
+      header.top::before { inset: -12px calc(50% - 50vw) -34px; border-radius: 0; background: linear-gradient(color-mix(in srgb, var(--bg) var(--fade, 88%), transparent) 50%, transparent); backdrop-filter: blur(10px); mask: linear-gradient(#000 52%, transparent); }
+      .top-right { position: relative; z-index: 0; padding: 4px; gap: 2px; border-radius: var(--cap-r); box-shadow: var(--drop); }
+      .top-right::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--rim, none), var(--sheen), var(--edg-menu-bg, var(--pane)); backdrop-filter: var(--glass, blur(10px)); will-change: transform; pointer-events: none; }
+      .top-right > * { border-radius: calc(var(--cap-r) - 4px); } .top-right :is(.kofi, .pack-chip) { min-height: min(40px, var(--edg-bar-h) - 6px); padding-inline: 14px; background: none; } .top-right :is(.kofi, .pack-chip):hover { background: color-mix(in srgb, var(--text) 8%, transparent); } .user-btn .avatar { border-radius: inherit; }
+    } }
+    @media (min-width: 1000px) { &[data-edg-nav="top"] nav.main { flex: 0 1 auto; margin-inline: auto; padding: 4px; gap: 0; border-radius: var(--cap-r); background: var(--rim, none), var(--sheen), var(--edg-menu-bg, var(--pane)); backdrop-filter: var(--glass, blur(10px)); } &[data-edg-nav="top"] nav.main a { padding: 9px 13px; border-radius: calc(var(--cap-r) - 4px); } }
+    @media (min-width: 1000px) {
+      &[data-edg-nav="bottom"] nav.main { inset: auto auto 16px 50%; translate: -50%; width: max-content; max-width: calc(100vw - 28px); padding: 4px; gap: 0; --bar-r: min(32px, calc(var(--corner) * 2.4)); border-radius: var(--bar-r); } &[data-edg-nav="bottom"] nav.main a { width: 88px; min-height: 56px; border-radius: max(4px, calc(var(--bar-r) - 4px)); }
+      &:is([data-edg-nav="side"], [data-edg-nav="rail"]) { header.top { inset: 12px auto 12px 12px; width: calc(var(--menu-w) - 12px); border-radius: calc(var(--corner) * 1.8); } } &[data-edg-nav="rail"] { --menu-w: calc(76px * max(1, var(--scale))); }
+      &[data-edg-side="right"]:is([data-edg-nav="side"], [data-edg-nav="rail"]) header.top { inset: 12px 12px 12px auto; }
+    }
+  }
+}
+/* Everything: sections and pack buttons too */
+html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x)[data-edg-glass="all"] {
+  &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { --muted: color-mix(in srgb, var(--text) 82%, transparent); --lit: 2%; }
+  --lit: 4%; &[data-edg-mode="light"] { --lit: 0%; }
+  :is(.sec, .panel, .rank-list, .table-wrap, html:is([data-edg-hero="on"], [data-edg-home="dashboard"], [data-edg-home="slim"]) .hero) { position: relative; z-index: 0; background: none; border: 0; box-shadow: none; }
+  /* The game draws snow on a quest's ::before, so there the glass goes on ::after */
+  :is(.sec, .panel, .rank-list, .table-wrap, html:is([data-edg-hero="on"], [data-edg-home="dashboard"], [data-edg-home="slim"]) .hero):not(.hq-quest)::before, .hq-quest:is(.sec, .panel)::after { content: ""; display: block; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--rim, none), linear-gradient(color-mix(in srgb, var(--lift) var(--lit), transparent) 0 0), var(--sheet-sheen, none), var(--pane); backdrop-filter: var(--glass, blur(10px)); will-change: transform; box-shadow: none; pointer-events: none; }
+  :is(.sec, .panel):has(.dropdown, .suggest:not([hidden])) { z-index: 3; }
+  @media (min-width: 1000px) { &[data-edg-home="dashboard"] .hero { position: sticky !important; } }
+  .ground::before { display: none; }
+  .hero-pack .btn { border-color: transparent; backdrop-filter: var(--glass, blur(10px)); will-change: transform; background: var(--rim, none), var(--sheen), var(--pane); } &:not([data-edg-btn-style="soft"], [data-edg-btn-style="outline"]) .hero-pack .btn.primary { background: var(--edg-accent); backdrop-filter: none; }
+}

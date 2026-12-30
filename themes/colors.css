@@ -28,6 +28,9 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
 
   .backdrop { background: var(--bg); }
   &[data-edg-backdrop="gradient"] .backdrop { background: linear-gradient(var(--edg-angle), var(--edg-grad1), var(--edg-grad2)); }
+  /* Two wide, soft lights on the page colour. Three stops each, so the falloff has no visible edge */
+  &[data-edg-backdrop="glow"] .backdrop { --a: var(--edg-grad1); --b: var(--edg-grad2); background: radial-gradient(75% 70% at 50% -12%, var(--a), color-mix(in oklab, var(--a) 42%, transparent) 42%, transparent), radial-gradient(60% 75% at 104% 108%, var(--b), color-mix(in oklab, var(--b) 42%, transparent) 42%, transparent), var(--bg); }
+  &[data-edg-mode="light"][data-edg-backdrop="glow"] .backdrop { --a: color-mix(in oklab, var(--edg-grad1) 13%, #fff); --b: color-mix(in oklab, var(--edg-grad2) 13%, #fff); }
   &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) .backdrop { inset: -60px; filter: blur(var(--edg-pic-blur)); }
   &[data-edg-backdrop="own"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), var(--picture) center / cover no-repeat, var(--bg); }
   &[data-edg-backdrop="own"][data-edg-fit="contain"] .backdrop { background-size: auto, contain, auto; } &[data-edg-backdrop="own"][data-edg-fit="tile"] .backdrop { background-size: auto; background-repeat: repeat; }

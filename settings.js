@@ -42,6 +42,7 @@ const EDG = {
     ['Home page', {
       home: ['Style', { standard: 'Standard', dashboard: 'Dashboard', slim: 'Slim packs', focus: 'Packs only' }, 'standard'],
       blocks: ['Sections', { items: { packs: 'Packs', collection: 'Your collection', trades: 'Recent trades', pulls: 'Community pulls' }, half: ['collection', 'trades', 'pulls'] }, 'packs,collection,trades~,pulls~'],
+      hero: ['Panel behind the packs', true, false],
       packSize: ['Pack size', PERCENT(50, 170), 100, '--edg-pack'],
     }, {
       tiers: ['Rarity progress', true, true],
@@ -68,7 +69,7 @@ const EDG = {
       cLink: ['Links', 'tint', '', '--accent'],
     }],
     ['Background', {
-      backdrop: ['Background', { plain: 'Plain', gradient: 'Gradient', game: "Game's picture", own: 'My picture' }, 'plain'],
+      backdrop: ['Background', { plain: 'Plain', glow: 'Soft glow', gradient: 'Gradient', game: "Game's picture", own: 'My picture' }, 'plain'],
       grad1: ['First colour', 'color', '#1b2440', '--edg-grad1'],
       grad2: ['Second colour', 'color', '#0f0f11', '--edg-grad2'],
       gradAngle: ['Direction', [0, 360, 5, '°', 1, 'deg'], 160, '--edg-angle'],
@@ -76,6 +77,17 @@ const EDG = {
       fit: ['Picture size', { cover: 'Fill', contain: 'Whole picture', tile: 'Repeat' }, 'cover'],
       picBlur: ['Blur picture', [0, 40, 1, 'px'], 0, '--edg-pic-blur'],
       sheet: ['Cover behind content', [0, 100, 1, '%'], 89, '--edg-sheet'],
+    }],
+    ['Liquid glass', {
+      glass: ['Where', { off: 'Off', bars: 'Menu and pop-ups', all: 'Everything' }, 'off'],
+      float: ['Floating menu', true, true],
+      bend: ['Bend', PERCENT(0, 100, 1), 60],
+      tint: ['Tint', [0, 95, 1, '%'], 34, '--edg-tint'],
+      frost: ['Frost', [0, 24, 0.5, 'px'], 9],
+    }, {
+      edge: ['Width of the curved edge', [4, 60, 1, 'px'], 22],
+      fringe: ['Colour fringe', PERCENT(0, 100), 40],
+      shine: ['Shine on the rim', PERCENT(0, 150), 100],
     }],
     ['Cards', {
       view: ['Collection view', { grid: 'Grid', list: 'List' }, 'grid'],
@@ -112,6 +124,10 @@ const EDG = {
       splash: ['Loading screen', true, true],
       winter: ['Holiday decorations', true, false],
       motion: ['Animations', true, true],
+      turn: ['Smooth page changes', true, true],
+      wheel: ['Smooth mouse wheel', true, true],
+      glide: ['Scroll softness', [1, 10, 1, ''], 5],
+      wheelStep: ['Scroll distance', PERCENT(50, 250), 100],
       messages: ['Messages button', true, true],
       footer: ['Footer', true, true],
     }],
@@ -125,8 +141,9 @@ const EDG = {
     side: (s) => s.nav === 'side' || s.nav === 'rail', menuW: (s) => s.nav === 'side', sticky: (s) => s.nav === 'top' || s.nav === 'bottom', barH: (s) => s.nav === 'top' || s.nav === 'bottom', icons: (s) => s.nav === 'top',
     blocks: (s) => s.home !== 'focus',
     c1: (s) => s.rarity === 'custom', c2: (s) => s.rarity === 'custom', c3: (s) => s.rarity === 'custom', c4: (s) => s.rarity === 'custom', c5: (s) => s.rarity === 'custom', c6: (s) => s.rarity === 'custom', c7: (s) => s.rarity === 'custom', c8: (s) => s.rarity === 'custom',
-    grad1: (s) => s.backdrop === 'gradient', grad2: (s) => s.backdrop === 'gradient', gradAngle: (s) => s.backdrop === 'gradient',
+    grad1: (s) => /^g(low|rad)/.test(s.backdrop), grad2: (s) => /^g(low|rad)/.test(s.backdrop), gradAngle: (s) => s.backdrop === 'gradient',
     dim: (s) => s.backdrop === 'game' || s.backdrop === 'own', picBlur: (s) => s.backdrop === 'game' || s.backdrop === 'own', sheet: (s) => s.backdrop === 'game' || s.backdrop === 'own', fit: (s) => s.backdrop === 'own',
+    hero: (s) => s.home === 'standard' || s.home === 'focus', turn: (s) => s.motion, glide: (s) => s.wheel, wheelStep: (s) => s.wheel, float: (s) => s.glass !== 'off', bend: (s) => s.glass !== 'off', tint: (s) => s.glass !== 'off', frost: (s) => s.glass !== 'off', edge: (s) => s.glass !== 'off', fringe: (s) => s.glass !== 'off', shine: (s) => s.glass !== 'off',
     cols: (s) => s.view === 'grid', size: (s) => s.view === 'list' || s.cols === 'auto', gap: (s) => s.view === 'grid',
     fontName: (s) => s.font === 'own', headName: (s) => s.headFont === 'own',
   },
@@ -141,6 +158,7 @@ const EDG = {
     showcase: ['Showcase', { palette: 'pure', size: 250, gap: 20, width: 'full', surface: 'plain', accent: '#e5e5e5', corners: 12 }],
     compact: ['Compact', { nav: 'side', menuW: 208, home: 'slim', density: 'compact', size: 130, gap: 10, width: 'full', accent: '#22b07d', corners: 6 }],
     focus: ['Focus', { palette: 'stone', nav: 'bottom', home: 'focus', width: 'narrow', surface: 'plain', density: 'roomy', accent: '#d08a3c', corners: 12 }],
+    glass: ['Glass', { glass: 'all', nav: 'bottom', backdrop: 'glow', grad1: '#3b3b4a', grad2: '#23232e', accent: '#f2f2f7', corners: 18, btnShape: 'pill' }],
   },
 
   get options() { return Object.assign({}, ...this.groups.flatMap(([, main, more]) => [main, more ?? {}])); },

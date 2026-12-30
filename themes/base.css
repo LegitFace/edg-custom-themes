@@ -10,7 +10,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
 
   body { background: var(--bg); color: var(--text); font-size: .9375rem; line-height: var(--edg-line-h); font-weight: var(--edg-weight); letter-spacing: var(--edg-spacing); font-feature-settings: "tnum" 1; }
   ::selection { background: color-mix(in srgb, var(--edg-accent) 35%, transparent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :focus-visible:not(main, h1) { outline: 2px solid var(--accent); outline-offset: 2px; }
   h1, h2, h3 { font-weight: var(--edg-head-w); letter-spacing: calc(var(--edg-spacing) - .015em); color: var(--text); } h1 { font-size: calc(1.625rem * var(--edg-head)); line-height: 1.25; } h2, .home-head h3 { font-size: calc(1rem * var(--edg-head)); }
   .muted, .small, th, label.field, .progress-stat > span, .stat span { color: var(--muted); }
   a:not([class]), a.sec-act, .redeem-form button, a.progress-stat > span { color: var(--accent); font-weight: 500; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; } a:not([class]):hover, a.sec-act:hover { text-decoration-color: currentColor; }
@@ -49,7 +49,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   .sec .list-row, .sec-empty { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; min-height: var(--row); padding: 6px var(--pad); } .sec > :is(.list-row, .sec-empty):last-child { border-bottom: 0; } .list-row { background: none; }
   &[data-edg-surface="raised"] { :is(.sec, .panel, .rank-list) { border-color: transparent; box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent); } }
   &[data-edg-surface="custom"] :is(.sec, .panel, .rank-list, .table-wrap, .stat) { background: color-mix(in srgb, var(--surface) var(--edg-panel-op), transparent); border-width: var(--edg-border-w); box-shadow: 0 10px 34px -10px rgb(0 0 0 / var(--edg-shadow)); }
-  &[data-edg-surface="custom"] :is(.sec, .panel, .rank-list, .table-wrap)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; backdrop-filter: blur(var(--edg-panel-blur)); pointer-events: none; } &[data-edg-surface="custom"] :is(.sec, .panel, .rank-list, .table-wrap) { position: relative; }
+  &[data-edg-surface="custom"] :is(.sec, .panel, .rank-list, .table-wrap):not(.hq-quest)::before, &[data-edg-surface="custom"] .hq-quest::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; backdrop-filter: blur(var(--edg-panel-blur)); pointer-events: none; } &[data-edg-surface="custom"] :is(.sec, .panel, .rank-list, .table-wrap) { position: relative; }
   &[data-edg-surface="plain"] { .sec { background: none; border: 0; border-radius: 0; } .sec-head { padding-inline: 0; } .sec-body, .sec > .card-grid { padding-inline: 0; } .sec .list-row, .sec-empty { padding-inline: 0; } .home-row { padding-inline: 0; } }
   .sec a.list-row:hover, .idx-row:hover, .feed-row:has(> .feed-level:hover), .info-fold:hover, .pack-chip:hover, .trade-preview-link:hover { background: var(--soft); }
   .stat, .rank-plate { background: var(--softer); border-color: var(--line); border-radius: var(--corner-sm); }
@@ -102,5 +102,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
 
   &[data-edg-splash="off"] #splash { display: none; }
   &[data-edg-winter="off"] { .snow, .xmas-lights, .xmas-hat, .hq-quest::before, .stats > .stat::before { display: none; } }
+  /* The game dims the old page while the next one loads. content.js does that instead, in a way that keeps glass working */
+  &[data-edg-turn="on"]:not([data-edg-motion="off"]) main.leaving, &[data-edg-glass="all"] main.leaving { opacity: 1; transition: none; }
   &[data-edg-motion="off"] { #header *, #main *, #main *::before, #main *::after, .modal, .dropdown { animation: none; transition: none; } }
 }

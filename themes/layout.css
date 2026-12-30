@@ -66,6 +66,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   .progress-stats { gap: 16px 48px; } .tier-counts { margin: 0; grid-template-columns: repeat(auto-fit, minmax(7.2rem, 1fr)); } .tier-count > span > span { white-space: nowrap; } .tier-count { min-height: 40px; align-items: flex-start; } .tier-count .tier-card { margin-top: 5px; } @media (max-width: 1360px) { .tier-count-pct { display: none; } } .attribution { font-size: .8125rem; padding: 0; margin-block: 16px 0; }
   .hero { padding: 12px 0 20px; } .hero .pack { --pw: 192px; --ph: 288px; } .hero-pack.grid { gap: calc(28px * max(1, var(--edg-pack))); } @media (min-width: 861px) { .hero-pack.grid { padding-inline: calc(84px * var(--edg-pack)); } } .more-packs { min-width: 0; }
   &[data-edg-density="compact"] .hero .pack { --pw: 150px; --ph: 225px; }
+  &[data-edg-hero="on"]:is([data-edg-home="standard"], [data-edg-home="focus"]) .hero { padding: calc(var(--pad) + 8px) var(--pad); background: var(--surface); border: 1px solid var(--line); border-radius: var(--corner); }
 
   &[data-edg-home="dashboard"] { @media (min-width: 1000px) {
     .home { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .home > .hero, .home > #homeRest { grid-column: auto; } #homeRest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sec-gap); }

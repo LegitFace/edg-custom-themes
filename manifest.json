@@ -1,23 +1,67 @@
 {
   "manifest_version": 3,
   "name": "EDG Custom Themes",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Make Extreme Demon Gacha look the way you want. Pick a preset, change any setting, or click any part of the page to edit it.",
   "minimum_chrome_version": "121",
-  "permissions": ["storage", "unlimitedStorage", "sidePanel"],
-  "host_permissions": ["https://demongacha.com/*"],
-  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
-  "action": { "default_title": "EDG Custom Themes" },
-  "background": { "service_worker": "background.js" },
-  "side_panel": { "default_path": "panel.html" },
-  "commands": { "toggle": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Switch between your theme and the original look" } },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://demongacha.com/*"
+  ],
+  "icons": {
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "EDG Custom Themes"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Switch between your theme and the original look"
+    }
+  },
   "content_scripts": [
     {
-      "matches": ["https://demongacha.com/*"],
+      "matches": [
+        "https://demongacha.com/*"
+      ],
       "run_at": "document_start",
-      "css": ["themes/fonts.css", "themes/base.css", "themes/colors.css", "themes/layout.css", "themes/cards.css"],
-      "js": ["settings.js", "content.js"]
+      "css": [
+        "themes/fonts.css",
+        "themes/base.css",
+        "themes/colors.css",
+        "themes/layout.css",
+        "themes/cards.css",
+        "themes/glass.css"
+      ],
+      "js": [
+        "settings.js",
+        "glass.js", "scroll.js",
+        "content.js"
+      ]
     }
   ],
-  "web_accessible_resources": [{ "resources": ["fonts/*"], "matches": ["https://demongacha.com/*"] }]
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*"
+      ],
+      "matches": [
+        "https://demongacha.com/*"
+      ]
+    }
+  ]
 }
