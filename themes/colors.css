@@ -34,7 +34,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) .backdrop { inset: -60px; filter: blur(var(--edg-pic-blur)); }
   &[data-edg-backdrop="own"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), var(--picture) center / cover no-repeat, var(--bg); }
   &[data-edg-backdrop="own"][data-edg-fit="contain"] .backdrop { background-size: auto, contain, auto; } &[data-edg-backdrop="own"][data-edg-fit="tile"] .backdrop { background-size: auto; background-repeat: repeat; }
-  &[data-edg-backdrop="game"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), url(/winter-bg.webp) center / cover no-repeat, var(--bg); }
+  &[data-edg-backdrop="game"] .backdrop { background: linear-gradient(color-mix(in srgb, var(--bg) var(--backdrop-dim), transparent) 0 0), url(/newyear-bg-9.webp) center top / cover no-repeat, var(--bg); }
 
   /* Over a picture, content sits on a nearly solid sheet so it can be read whatever the picture is */
   &:is([data-edg-backdrop="own"], [data-edg-backdrop="game"]) { .ground::before { display: block; inset: 0; z-index: -2; border-radius: 0; background: color-mix(in srgb, var(--bg) var(--edg-sheet), transparent); }

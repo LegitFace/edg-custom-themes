@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "EDG Custom Themes",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Make Extreme Demon Gacha look the way you want. Pick a preset, change any setting, or click any part of the page to edit it.",
   "minimum_chrome_version": "121",
   "permissions": [

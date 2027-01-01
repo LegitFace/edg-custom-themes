@@ -77,7 +77,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
   .tier-bar { height: 8px; background: var(--soft); border-radius: 99px; gap: 2px; } .tier-bar > * { border-radius: 2px; } .tier-bar > :first-child { border-radius: 99px 2px 2px 99px; } .tier-bar > :last-child { border-radius: 2px 99px 99px 2px; } .tier-bar > .t-apex { background: var(--tc); } .bar { height: 8px; background: var(--soft); border-radius: 99px; } .bar i { background: var(--accent); border-radius: 99px; }
   /* A plain dot of colour stands in for the little card */
   .tier-card, .t-apex > .tier-card { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tc); box-shadow: none; } .tier-card::before { display: none; } .tier-card svg { display: none; }
-  .filter-pick { border: 1px solid transparent; border-radius: var(--corner-sm); padding: 0 9px; min-height: var(--btn-h-sm); font-weight: 500; } .filter-pick:hover { background: var(--soft); } .filter-pick:has(input:checked) { background: var(--tint); border-color: color-mix(in srgb, var(--edg-accent) 45%, transparent); } .filter-rarity { gap: 4px; margin-left: -9px; } .filter-copies { gap: 4px; }
+  .filter-pick { border: 1px solid transparent; border-radius: var(--corner-sm); padding: 0 9px; min-height: var(--btn-h-sm); font-weight: 500; } .filter-pick:hover { background: var(--soft); } .filter-pick:has(input:checked) { background: var(--tint); border-color: color-mix(in srgb, var(--edg-accent) 45%, transparent); } .filter-pick.inv-hide input ~ :is(i, span) { color: var(--danger); } .filter-rarity { gap: 4px; margin-left: -9px; } .filter-copies { gap: 4px; }
   .pick::after { background: var(--accent); }
   .ring .bg { stroke: var(--soft); stroke-width: 6; } .ring .fg { stroke: var(--accent); stroke-width: 6; } .ring .label b { font-weight: 600; font-size: 1.5rem; }
   .pack-count { font-weight: 600; font-size: 3.25rem; } .pack-count small { font-weight: 400; font-size: 1.25rem; }
@@ -101,7 +101,7 @@ html[data-edg]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) {
 --accent: oklch(from var(--edg-accent) max(l, .7) c h); --on-accent: #000; --text: #eceefa; --muted: #a2a8c3; --line: #ffffff24; --gold: #fbbf24; --danger: #f87171; --ok: #4ade80; --min: .7; --max: 1; color: var(--text); } .special h2 { color: #fff; font: 800 var(--pull-title) / 1.55 "Exo 2", system-ui, sans-serif; letter-spacing: -.03em; }
 
   &[data-edg-splash="off"] #splash { display: none; }
-  &[data-edg-winter="off"] { .snow, .xmas-lights, .xmas-hat, .hq-quest::before, .stats > .stat::before { display: none; } }
+  &[data-edg-winter="off"] { .snow, .ny-bunting, .xmas-hat, .hq-quest::before, .stats > .stat::before { display: none; } }
   /* The game dims the old page while the next one loads. content.js does that instead, in a way that keeps glass working */
   &[data-edg-turn="on"]:not([data-edg-motion="off"]) main.leaving, &[data-edg-glass="all"] main.leaving { opacity: 1; transition: none; }
   &[data-edg-motion="off"] { #header *, #main *, #main *::before, #main *::after, .modal, .dropdown { animation: none; transition: none; } }

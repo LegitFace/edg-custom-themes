@@ -3,7 +3,7 @@
 A Chrome extension that lets you make [Extreme Demon Gacha](https://demongacha.com) look the way you want.
 Start from a preset, change any setting, or click any part of the page to edit it. Unofficial, and only changes how the site looks: it never clicks, plays or sends anything for you.
 
-![Four of the presets](docs/presets.jpg)
+![The home page with liquid glass over your own picture](docs/home.jpg)
 
 ## Install
 
@@ -28,6 +28,8 @@ Keep the folder in the same place and your settings stay. If you used `git clone
 - Undo anything, save your own themes, share them as a code, or keep a backup file.
 - Turn on **Liquid glass** for panels, menus and pop-ups that bend what is behind them. It looks best with a soft glow or a picture as the background.
 - Press Alt+Shift+E to switch between your theme and the original look. You can change that key at `chrome://extensions/shortcuts`.
+
+![Four of the presets](docs/presets.jpg)
 
 ![The settings panel](docs/settings.jpg)
 
